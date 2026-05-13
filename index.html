@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensysco-IT Solution S.R.L. | Business Support Excellence</title>
+    <style>
+        /* DESIGN SYSTEM: CORPORATE & TRUST */
+        :root {
+            --primary: #004a99;     /* Deep Business Blue */
+            --accent: #00c2ff;      /* Support Sky Blue */
+            --bg-body: #f8fafc;     /* Clean Canvas */
+            --text-dark: #1e293b;
+            --text-slate: #64748b;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #004a99 0%, #002d5e 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+            overflow-x: hidden;
+        }
+
+        /* 1. HERO SECTION 
+           Professional gradient with subtle networking grid
+        */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--gradient);
+            color: var(--white);
+            position: relative;
+            padding: 0 20px;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            max-width: 800px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 30px 0;
+        }
+
+        /* 2. ABOUT US (Administrative Narrative) */
+        section { padding: 100px 10%; }
+
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .label {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-slate);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* 3. SERVICES (Business & Support) */
+        .services-section { background-color: var(--white); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: var(--bg-body);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* 4. ADVANTAGES (Why Ensysco) */
+        .advantages-section {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .adv-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .adv-item { flex: 1; min-width: 250px; }
+        .adv-item h4 { color: var(--accent); margin-bottom: 15px; font-size: 1.3rem; }
+
+        /* 5. PROCESS (Service Flow) */
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step-box {
+            flex: 1;
+            min-width: 260px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-num {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        /* 6. CONTACT FORM PHRASES */
+        .contact-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 60px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        .form-field { margin-bottom: 25px; }
+        .form-field label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .mock-input {
+            width: 100%;
+            padding: 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: var(--white);
+            padding: 18px 40px;
+            display: inline-block;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 7. CONTACTS / FOOTER */
+        footer {
+            background: #0f172a;
+            color: var(--white);
+            padding: 100px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 60px;
+        }
+
+        .footer-logo h2 { font-weight: 800; color: var(--accent); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+
+        @media (max-width: 768px) {
+            .about-wrap { grid-template-columns: 1fr; }
+            section { padding: 80px 5%; }
+            .contact-wrap { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ENSYSCO-IT SOLUTION S.R.L.</h1>
+        <div class="hero-line"></div>
+        <p>Premier Administrative and Business Support Services: Empowering Organizations with Integrated Operational Solutions</p>
+    </header>
+
+    <section>
+        <div class="about-wrap">
+            <div>
+                <span class="label">Corporate Integrity</span>
+                <h2 class="section-title">Reliable Business Infrastructure from Bucharest</h2>
+            </div>
+            <div class="about-text">
+                <p>ENSYSCO-IT SOLUTION S.R.L. is a specialized Romanian enterprise dedicated to the "Business Support Services" sector, providing critical administrative and remediation infrastructure for modern companies. Strategically located in Sector 4 of Bucharest, we serve as a vital backbone for organizations requiring seamless office administrative services and professional support functions. Our firm is built on the pillars of efficiency, confidentiality, and operational excellence. We understand that the strength of a business lies in its support systems; therefore, we provide integrated waste management, remediation services, and professional telephone support tailored to the specific needs of each client. At Ensysco-IT Solution, we don't just manage tasks—мы architect the environment in which your business can thrive without administrative friction.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <span class="label" style="text-align: center;">Core Provisions</span>
+        <h2 class="section-title" style="text-align: center;">Integrated Support Capabilities</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Office Administrative Services</h3>
+                <p>We provide comprehensive daily administrative support to ensure your office runs like a precision-engineered machine. From document management to logistical coordination, our specialists handle the operational overhead so you can focus on core growth.</p>
+            </div>
+            <div class="service-card">
+                <h3>Business Support & Telephone Services</h3>
+                <p>Our dedicated telephone services and business support division act as the primary interface for your organization. We ensure professional communication and support cycles that enhance client satisfaction and maintain operational continuity around the clock.</p>
+            </div>
+            <div class="service-card">
+                <h3>Remediation & Waste Management</h3>
+                <p>As part of the broader Administrative and Remediation sector, we provide professional waste management and dwelling support services. We maintain high standards of environmental compliance and office hygiene, ensuring a safe and productive workspace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages-section">
+        <span class="label" style="color: var(--accent);">Why Partners Choose Us</span>
+        <h2 class="section-title" style="color: white;">The Professional Advantage</h2>
+        <div class="adv-grid">
+            <div class="adv-item">
+                <h4>Bucharest Strategic Presence</h4>
+                <p>Our central location in Bucharest's Sector 4 allows for rapid logistical response and deep integration with the regional business hub.</p>
+            </div>
+            <div class="adv-item">
+                <h4>Administrative Versatility</h4>
+                <p>We offer a unique intersection of IT support, administrative management, and remediation services under one professional roof.</p>
+            </div>
+            <div class="adv-item">
+                <h4>Regulatory Compliance</h4>
+                <p>Operating with full transparency and adherence to EU administrative and waste management standards for total peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="label" style="text-align: center;">Service Lifecycle</span>
+        <h2 class="section-title" style="text-align: center;">The Support Workflow</h2>
+        <div class="process-flow">
+            <div class="step-box">
+                <div class="step-num">01</div>
+                <h4>Needs Audit</h4>
+                <p>Detailed evaluation of your current administrative overhead and support requirements.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">02</div>
+                <h4>Integration</h4>
+                <p>Seamless deployment of our support staff and telephone systems into your existing operations.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">03</div>
+                <h4>Continuous Optimization</h4>
+                <p>Daily management and monthly performance reviews to ensure maximum service efficiency.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-body); padding-bottom: 0;">
+        <div class="contact-wrap">
+            <h2 class="section-title" style="text-align: center;">Initiate Support Consultation</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: var(--text-slate);">Inquire about our professional administrative and telephone support packages.</p>
+            
+            <div class="form-field">
+                <label>Organization Identity</label>
+                <div class="mock-input">Enter company name...</div>
+            </div>
+            <div class="form-field">
+                <label>Secure Corporate Email</label>
+                <div class="mock-input">contact@ensysco-support.ro</div>
+            </div>
+            <div class="form-field">
+                <label>Support Objectives</label>
+                <div class="mock-input" style="height: 100px;">Describe your administrative or support needs...</div>
+            </div>
+            
+            <div class="btn-submit">Request Technical Proposal</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>ENSYSCO-IT SOLUTION S.R.L.</h5>
+                <p>Business Support Specialists</p>
+                <p>Bucharest, Romania</p>
+            </div>
+            <div class="footer-col">
+                <h5>Corporate HQ</h5>
+                <p>SPL. INDEPENDENTEI NR. 3 BL. 17 SC. 1</p>
+                <p>ET. 5 AP. 13, SECTORUL 4</p>
+                <p>Bucuresti, Romania</p>
+            </div>
+            <div class="footer-col">
+                <h5>Communications</h5>
+                <p>Email: <strong>info@ensysco-it.ro</strong></p>
+                <p>Website: ensyscoitsolution.com</p>
+                <p style="margin-top: 15px; opacity: 0.5;">Support Sector: Administrative & Support Services</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ENSYSCO-IT SOLUTION S.R.L. P.IVA RO-BUCURESTI. Registered in Romania.
+        </div>
+    </footer>
+
+</body>
+</html>
